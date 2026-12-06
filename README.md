@@ -15,43 +15,44 @@ $dbServers = @("MySQLDatabaseServer","PostgreSQLDatabaseServer")
 $webServers = @("ApacheWebServer","NginxWebServer","LiteSpeedWebServer")
 $storageServers = @("DropboxStorageServer")
 
+$server = Read-Host "Please enter a server name"
 
-$server = "StorageServer2"
-
-if ($server -eq $dbServers) {
-  Write-Host "This server exists as one of the database servers"
+if ($dbServers -contains $server) {
+    Write-Host "This server exists as one of the database servers"
 }
-elseif ($server -eq $webServers) {
-  Write-Host "This server exists as one of the web servers"
+elseif ($webServers -contains $server) {
+    Write-Host "This server exists as one of the web servers"
 }
-elseif ($server -eq $storageServers) {
-  Write-Host "This server exists as one of the storage servers"
+elseif ($storageServers -contains $server) {
+    Write-Host "This server exists as one of the storage servers"
 }
 else {
- switch ($server) {
-  {$server.Contains("Database")} {
-    $dbServers += $server
-  }
-  {$server.Contains("Web")} {
-    $webServers += $server
-  }
-  {$server.Contains("Storage")} {
-    $storageServers += $server
-  }
-  default {
-    Write-Host "This server seems to be new as it doesn't belong to one of the server groups below"
-  }
- }
+    switch -Wildcard ($server) {
+        "*Database*" {
+            $dbServers += $server
+            Write-Host "Added $server to the database servers"
+        }
+        "*Web*" {
+            $webServers += $server
+            Write-Host "Added $server to the web servers"
+        }
+        "*Storage*" {
+            $storageServers += $server
+            Write-Host "Added $server to the storage servers"
+        }
+        default {
+            Write-Host "This server seems to be new as it doesn't belong to one of the server groups below"
+        }
+    }
 }
 
 foreach ($element in $dbServers) {
-  Write-Host "Database Servers: $element"
+    Write-Host "Database Servers: $element"
 }
 foreach ($element in $webServers) {
-  Write-Host "Web Servers: $element"
+    Write-Host "Web Servers: $element"
 }
 foreach ($element in $storageServers) {
-  Write-Host "Storage Servers: $element"
+    Write-Host "Storage Servers: $element"
 }
-
 ``` 
