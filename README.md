@@ -11,9 +11,9 @@ Download the script file or copy it from down below.
 <summary> <h4>Powershell script</h4> </summary>
   
 ```Powershell
-$dbServers = @("MySQLDatabaseServer","PostgreSQLDatabaseServer")
-$webServers = @("ApacheWebServer","NginxWebServer","LiteSpeedWebServer")
-$storageServers = @("DropboxStorageServer")
+$dbServers = @("MySQL","SQL","PostgreSQL","Microsoft SQL","Oracle","Maria")
+$webServers = @("Apache","Nginx","LiteSpeed")
+$storageServers = @("Dropbox","OneDrive","Google Drive","Google Cloud")
 
 $server = Read-Host "Please enter a server name"
 
@@ -44,15 +44,5 @@ else {
             Write-Host "This server seems to be new as it doesn't belong to one of the server groups below"
         }
     }
-}
-
-foreach ($element in $dbServers) {
-    Write-Host "Database Servers: $element"
-}
-foreach ($element in $webServers) {
-    Write-Host "Web Servers: $element"
-}
-foreach ($element in $storageServers) {
-    Write-Host "Storage Servers: $element"
 }
 ``` 
