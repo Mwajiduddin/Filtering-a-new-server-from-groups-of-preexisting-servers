@@ -13,7 +13,7 @@ Download the script file or copy it from down below.
 ```Powershell
 $dbServers = @("MySQL","SQL","PostgreSQL","Microsoft SQL","Oracle","Maria")
 $webServers = @("Apache","Nginx","LiteSpeed")
-$storageServers = @("Dropbox","OneDrive","Google Drive","Google Cloud")
+$cloudstorageServers = @("Dropbox","OneDrive","Google Drive","Google Cloud")
 
 $server = Read-Host "Please enter a server name"
 
@@ -23,8 +23,8 @@ if ($dbServers -contains $server) {
 elseif ($webServers -contains $server) {
     Write-Host "This server exists as one of the web servers"
 }
-elseif ($storageServers -contains $server) {
-    Write-Host "This server exists as one of the storage servers"
+elseif ($cloudstorageServers -contains $server) {
+    Write-Host "This server exists as one of the cloud storage servers"
 }
 else {
     switch -Wildcard ($server) {
@@ -37,8 +37,8 @@ else {
             Write-Host "Added $server to the web servers"
         }
         "*Storage*" {
-            $storageServers += $server
-            Write-Host "Added $server to the storage servers"
+            $cloudstorageServers += $server
+            Write-Host "Added $server to the cloud storage servers"
         }
         default {
             Write-Host "This server seems to be new as it doesn't belong to one of the server groups below"
